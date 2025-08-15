@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Naveens - Your Trusted Self-Drive Car Rental Partner in India</title>
+    <meta name="description" content="Learn more about Naveens, a leading self-drive car rental service in Hyderabad and across India. Discover our commitment to affordable rates, reliable vehicles, and exceptional customer service for local, outstation, and airport car hire.">
+    <meta name="keywords" content="about Naveens, self-drive car rental company, car hire India, Hyderabad car rental, trusted car rental, affordable self drive cars, reliable car hire, customer service, quality fleet, Naveens mission, car rental values">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    </head>
+    <style>
+        /* --- About Page Specific Styles --- */
+
+/* Container to constrain overall width for better readability */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* About Section Enhancements */
+.about-section {
+    /* REMOVE or COMMENT OUT the following lines to remove the white card */
+    /* background-color: var(--color-bg-white); */
+    /* box-shadow: 0 4px 15px var(--shadow-md); */
+    padding: 20px;
+    margin: 10px auto; /* Center the section */
+    border-radius: 10px;
+    line-height: 1.8; /* Improve readability of text */
+    color: var(--color-text-dark); /* Main text color */
+}
+
+.about-section h1,
+.about-section h2 {
+    color: var(--color-primary-accent); /* Ocean Blue for headings */
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 700; /* Bold headings */
+}
+
+.about-section p {
+    margin-bottom: 18px;
+    text-align: justify;
+    font-size: 1.05rem;
+}
+
+
+/* --- Scrolling Image Gallery Section --- */
+.gallery-section {
+    /* padding: 60px 0; */
+    background-color: var(--color-bg-light); /* Light background for contrast */
+    overflow: hidden; /* Hide scrollbar for the seamless animation */
+    white-space: nowrap; /* Keep images on one line */
+    position: relative;
+    box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.05); /* Subtle inner shadow */
+}
+
+.gallery-section h2 {
+    color: var(--color-primary-accent);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.gallery-track {
+    display: flex;
+    animation: scroll-left 40s linear infinite; /* Adjust duration for speed */
+   
+}
+
+.gallery-item {
+    flex-shrink: 0; /* Prevent items from shrinking */
+    width: 300px; /* Fixed width for each image */
+    height: 200px; /* Fixed height */
+    margin-right: 25px; /* Space between images */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px var(--shadow-md);
+    background-color: var(--color-bg-white);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cover the area, cropping if necessary */
+    border-radius: 10px;
+    display: block;
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* Keyframe animation for horizontal scrolling */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); /* Scroll exactly half the track to create infinite loop */
+    }
+}
+
+/* Pause animation on hover */
+.gallery-track:hover {
+    animation-play-state: paused;
+}
+
+/* Section for "Our Values" or "Our Team" */
+.values-section, .team-section {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: var(--color-bg-white);
+}
+
+.values-section h2, .team-section h2 {
+    color: var(--color-primary-accent);
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.value-card {
+    background-color: var(--color-bg-light); /* Light ash grey background */
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 5px 15px var(--shadow-sm);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--shadow-md);
+}
+
+.value-card i {
+    font-size: 3.5rem;
+    color: var(--color-secondary-accent); /* Sunset Orange for icons */
+    margin-bottom: 20px;
+}
+
+.value-card h3 {
+    font-size: 1.35rem;
+    color: var(--color-text-dark);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.value-card p {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+
+/* Responsive Adjustments for new sections */
+@media (max-width: 768px) {
+    .about-section {
+        padding: 25px;
+        margin: 20px auto;
+    }
+    .about-section h1 {
+        font-size: 2rem;
+    }
+    .about-section h2 {
+        font-size: 1.7rem;
+    }
+    .about-section p, .about-section ul li {
+        font-size: 0.95rem;
+    }
+    .gallery-section h2, .values-section h2, .team-section h2 {
+        font-size: 1.8rem;
+    }
+    .gallery-track {
+        animation-duration: 30s; /* Faster scroll on smaller screens */
+        padding: 15px 0;
+    }
+    .gallery-item {
+        width: 250px;
+        height: 180px;
+        margin-right: 20px;
+    }
+    .values-grid {
+        grid-template-columns: 1fr; /* Stack values on small screens */
+    }
+    .value-card {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-section {
+        padding: 15px;
+        margin: 15px auto;
+    }
+    .about-section h1 {
+        font-size: 1.7rem;
+    }
+    .about-section h2 {
+        font-size: 1.5rem;
+    }
+    .about-section p, .about-section ul li {
+        font-size: 0.9rem;
+    }
+    .gallery-section h2, .values-section h2, .team-section h2 {
+        font-size: 1.5rem;
+    }
+    .gallery-track {
+        animation-duration: 25s; /* Even faster scroll */
+    }
+    .gallery-item {
+        width: 200px;
+        height: 150px;
+        margin-right: 15px;
+    }
+    .value-card {
+        padding: 20px;
+    }
+    .value-card i {
+        font-size: 3rem;
+    }
+    .value-card h3 {
+        font-size: 1.2rem;
+    }
+}
+/* --- Why Choose Naveens - Cards Section --- */
+.reasons-grid {
+    display: grid;
+    /* For responsiveness: on larger screens, 3 columns;
+       on smaller, automatically fit as many as possible with a min width */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; /* Space between cards */
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.reason-card {
+    background-color: var(--color-bg-light); /* Using your light background variable */
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 5px 15px var(--shadow-sm);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex; /* Use flexbox for content within the card */
+    flex-direction: column; /* Stack content vertically */
+    align-items: center; /* Center items horizontally */
+}
+
+.reason-card:hover {
+    transform: translateY(-8px); /* Lift card on hover */
+    box-shadow: 0 10px 25px var(--shadow-md); /* More pronounced shadow */
+}
+
+.reason-card i {
+    font-size: 3.5rem; /* Larger icon size */
+    color: var(--color-secondary-accent); /* Sunset Orange for icons */
+    margin-bottom: 20px;
+}
+
+.reason-card h3 {
+    font-size: 1.5rem; /* Heading for the card */
+    color: var(--color-primary-accent); /* Ocean Blue for headings */
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.reason-card p {
+    font-size: 1rem;
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    text-align: center; /* Center align text within the card */
+    flex-grow: 1; /* Allow paragraphs to take up available space, pushing content to bottom if needed */
+}
+
+/* Responsive Adjustments for Cards */
+@media (max-width: 768px) {
+    .reasons-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adjust min width for smaller screens */
+        gap: 20px;
+    }
+    .reason-card {
+        padding: 25px;
+    }
+    .reason-card i {
+        font-size: 3rem;
+    }
+    .reason-card h3 {
+        font-size: 1.3rem;
+    }
+    .reason-card p {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .reasons-grid {
+        grid-template-columns: 1fr; /* Stack cards vertically on very small screens */
+        gap: 15px;
+    }
+    .reason-card {
+        padding: 20px;
+    }
+    .reason-card i {
+        font-size: 2.5rem;
+    }
+    .reason-card h3 {
+        font-size: 1.2rem;
+    }
+    .reason-card p {
+        font-size: 0.9rem;
+    }
+}
+    </style>
+<body>
+    <div class="top-bar">
+        <span>Call  (+91) 7997739573 / 7207997002</span>
+        <span class="right-email">naveens.travels@gmail.com</span>
+    </div>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Naveens Logo - Self Drive Car Rental" />
+            <h2>NAVEENS</h2>
+        </div>
+        <div class="contact-info">
+            <p><strong> (+91) 7997739573 / 7207997002</strong></p>
+            <p>naveens.travels@gmail.com</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="contact.html">CONTACT US</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+      
+           <section class="about-section">
+    <h1>About Naveens: Your Premier Self-Drive Car Rental Partner</h1>
+    <p>Welcome to Naveens, your trusted destination for **self-drive car rentals** across India. Based in the vibrant city of **Hyderabad, Telangana**, we are dedicated to providing seamless, convenient, and affordable mobility solutions for all your travel needs. Whether you're planning a local city excursion, a quick airport transfer, or an adventurous outstation trip, Naveens is here to make your journey comfortable and memorable.</p>
+
+    <h2>Our Mission</h2>
+    <p>At Naveens, our mission is simple: to empower your travel with freedom and flexibility. We strive to be the leading choice for **car hire in India** by offering a diverse fleet of well-maintained vehicles, transparent pricing, and unparalleled customer service. We believe that exploring new places should be an enjoyable and stress-free experience, and our services are designed with that philosophy at heart.</p>
+
+    <h2>Why Choose Naveens for Self-Drive Car Hire?</h2>
+    <div class="reasons-grid"> <div class="reason-card">
+            <i class="fas fa-car"></i> <h3>Extensive Fleet</h3>
+            <p>From compact cars perfect for city commutes to spacious SUVs ideal for family trips, our **well-maintained fleet** caters to every requirement. Each vehicle undergoes rigorous checks to ensure safety and reliability.</p>
+        </div>
+        <div class="reason-card">
+            <i class="fas fa-tags"></i> <h3>Affordable Rates</h3>
+            <p>We pride ourselves on offering the **best rates for self-drive car rentals** without compromising on quality. Enjoy transparent pricing with no hidden charges, making your budget planning easy.</p>
+        </div>
+        <div class="reason-card">
+            <i class="fas fa-clock"></i> <h3>24/7 Availability</h3>
+            <p>Your travel plans don't adhere to a 9-to-5 schedule, and neither do we. Our services are available 24/7, ensuring you can book and pick up your **self-drive car** whenever you need it.</p>
+        </div>
+        <div class="reason-card">
+            <i class="fas fa-globe-americas"></i> <h3>Pan-India Coverage</h3>
+            <p>While we have a strong presence in **Hyderabad car rental**, our services extend to various popular locations across India, making us a reliable partner for your inter-city and outstation travels.</p>
+        </div>
+        <div class="reason-card">
+            <i class="fas fa-headset"></i> <h3>Exceptional Customer Service</h3>
+            <p>Our dedicated team is always ready to assist you, from booking to drop-off. We prioritize your satisfaction and are committed to providing a smooth and hassle-free experience.</p>
+        </div>
+        <div class="reason-card">
+            <i class="fas fa-calendar-check"></i> <h3>Easy Booking Process</h3>
+            <p>Our user-friendly online platform makes booking your desired self-drive car quick and effortless.</p>
+        </div>
+    </div> <h2>Our Commitment to You</h2>
+    <p>We are more than just a **car rental service**; we are your travel companions. Naveens is committed to fostering long-term relationships with our customers by consistently exceeding expectations. Your safety, comfort, and satisfaction are our top priorities. We continuously invest in upgrading our fleet and enhancing our services to ensure you receive the best possible self-drive experience.</p>
+
+    <p>Thank you for choosing Naveens. We look forward to being a part of your next adventure!</p>
+
+    <a href="index.html" class="cta-button">Explore Our Cars & Book Now</a>
+</section>
+           
+           
+
+        <section class="gallery-section">
+            <h2>Our Fleet in Action</h2>
+            <div class="gallery-track">
+                <div class="gallery-item"><img src="Honda City (Premium Sedan).png" alt="Our Car Fleet 1"></div>
+                <div class="gallery-item"><img src="Maruti Ertiga.png" alt="Our Car Fleet 2"></div>
+                <div class="gallery-item"><img src="sedan.png" alt="Our Car Fleet 3"></div>
+                <div class="gallery-item"><img src="slider1.png" alt="Our Car Fleet 4"></div>
+                <div class="gallery-item"><img src="slider2.png" alt="Our Car Fleet 5"></div>
+                <div class="gallery-item"><img src="slider3.png" alt="Our Car Fleet 6"></div>
+                <div class="gallery-item"><img src="Toyota Etios (Sedan).png" alt="Our Car Fleet 7"></div>
+                <div class="gallery-item"><img src="Toyota Etios.png" alt="Our Car Fleet 1"></div>
+                <div class="gallery-item"><img src="Toyota Innova.png"K alt="Our Car Fleet 2"></div>
+                <div class="gallery-item"><img src="Wagon R.png" alt="Our Car Fleet 3"></div>
+                <div class="gallery-item"><img src="suv.png" alt="Our Car Fleet 4"></div>
+                <div class="gallery-item"><img src="Innova Crysta.png" alt="Our Car Fleet 5"></div>
+                <div class="gallery-item"><img src="Honda City (Premium Sedan).png" alt="Our Car Fleet 6"></div>
+                <div class="gallery-item"><img src="Toyota Etios (Sedan).png" alt="Our Car Fleet 7"></div>
+            </div>
+        </section>
+
+    
+        <section class="values-section">
+            <h2>Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Trust & Transparency</h3>
+                    <p>We build lasting relationships through honesty and clear, upfront pricing. No hidden fees, ever.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-car-side"></i>
+                    <h3>Quality & Safety</h3>
+                    <p>Our fleet is meticulously maintained and regularly inspected to ensure your journey is safe and comfortable.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-smile"></i>
+                    <h3>Customer Satisfaction</h3>
+                    <p>Your experience is our priority. We go the extra mile to provide excellent service and support.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-infinity"></i>
+                    <h3>Freedom & Flexibility</h3>
+                    <p>We offer you the liberty to explore at your own pace, with convenient booking and pickup options.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>ABOUT NAVEENS</h3>
+                <p>Naveens is a leading provider of self-drive car rentals in Hyderabad and across India. We offer a wide range of vehicles for your travel needs.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>CONTACT INFO</h3>
+                <p><i class="fas fa-map-marker-alt"></i> LB Nagar, Hyderabad, Telangana.</p>
+                <p><i class="fas fa-phone-alt"></i> (+91) 7997739573 / 7207997002.</p>
+                <p><i class="fas fa-envelope"></i>
+                    naveenkorra03@gmail.com </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>USEFUL LINKS</h3>
+                <ul>
+                    <li>&raquo; Self-Drive Car Rental Hyderabad</li>
+                    <li>&raquo; Car Hire Hyderabad</li>
+                    <li>&raquo; Airport Self-Drive Cars</li>
+                    <li>&raquo; Outstation Self-Drive Rental</li>
+                    <li>&raquo; Online Car Booking India</li>
+                    <li>&raquo; Best Self-Drive Rates</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>OUR VEHICLES</h3>
+                <ul>
+                    <li>&raquo; Swift Dzire</li>
+                    <li>&raquo; Innova</li>
+                    <li>&raquo; Xylo</li>
+                    <li>&raquo; Toyota Etios</li>
+                    <li>&raquo; Crysta</li>
+                    <li>&raquo; Marazzo</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Copyright &copy; 2021 Naveens All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

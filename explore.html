@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Cars - Naveens Self-Drive Car Rental</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Add any specific styles needed for explore.html if they differ from index.html */
+        /* For now, just ensure the explore-cars-section styles are applied */
+        .explore-cars-section {
+            padding: 40px 20px;
+            background-color: #f9f9f9;
+            text-align: center;
+
+
+        }
+
+        .explore-cars-section .section-title {
+            margin-bottom: 10px;
+        }
+
+        .explore-cars-section .section-subtitle {
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        .car-listing-from-image {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .car-item-image {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            /* Allow wrapping on smaller screens */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+        }
+
+        .car-details-image {
+            display: flex;
+            align-items: center;
+            flex: 1.5;
+            /* Give more space to car details */
+            min-width: 200px;
+            /* Ensure it doesn't get too small */
+        }
+
+        .car-thumb {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-right: 15px;
+        }
+
+        .car-info-text h3 {
+            margin: 0;
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .car-info-text p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #777;
+        }
+
+        .car-features-image {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex: 1;
+            /* Equal space for features */
+            min-width: 180px;
+        }
+
+        .feature-item-image {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .feature-item-image i {
+            color: #007bff;
+            margin-right: 8px;
+        }
+
+        .car-pricing-image {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            flex: 1.2;
+            /* More space for pricing */
+            min-width: 150px;
+        }
+
+        .car-pricing-image .original-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 0.9em;
+            margin: 0;
+        }
+
+        .car-pricing-image .saved-amount {
+            color: #28a745;
+            /* Green for savings */
+            font-weight: 600;
+            font-size: 0.9em;
+            margin: 0;
+        }
+
+        .car-pricing-image .current-price {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: #007bff;
+            margin: 5px 0 0;
+        }
+
+        .car-pricing-image .distance-limit {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .car-pricing-image .details-link {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        .car-pricing-image .details-link i {
+            margin-left: 5px;
+        }
+
+        .btn-select {
+            background-color: #12379b;
+            /* Orange button, similar to image */
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-left: 20px;
+            /* Space from pricing */
+            white-space: nowrap;
+        }
+
+        .btn-select:hover {
+            background-color: #3071e1;
+        }
+
+        /* Responsive adjustments for car items */
+        @media (max-width: 768px) {
+            .car-item-image {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .car-details-image,
+            .car-features-image,
+            .car-pricing-image {
+                min-width: unset;
+                width: 100%;
+                margin-bottom: 10px;
+                align-items: center;
+                /* Center content for smaller screens */
+            }
+
+            .car-details-image {
+                justify-content: center;
+            }
+
+            .car-features-image {
+                align-items: center;
+            }
+
+            .car-pricing-image {
+                align-items: center;
+            }
+
+            .car-thumb {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+
+            .btn-select {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-bar">
+        <span>Call (+91) 7997739573 / 7207997002</span>
+        <span class="right-email">naveens.travels@gmail.com</span>
+    </div>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Naveens Logo - Self Drive Car Rental" />
+            <h2>NAVEENS</h2>
+        </div>
+        <div class="contact-info">
+            <p><strong>(+91) 7997739573 / 7207997002</strong></p>
+            <p>naveens.travels@gmail.com</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+
+            <li><a href="contact.html">CONTACT US</a></li>
+        </ul>
+    </nav>
+
+    <section class="explore-cars-section" id="exploreCarsSection">
+        <h2 class="section-title">Explore Cars</h2>
+        <p class="section-subtitle" id="tripSummary">Your trip details will appear here.</p>
+        <div class="car-listing-from-image" id="carListing">
+            <div class="car-item-image" data-car-name="Wagon R">
+                <div class="car-details-image">
+                    <img src="Wagon R (Hatchback).png" alt="Maruti Wagon R" class="car-thumb">
+                    <div class="car-info-text">
+                        <h3>Wagon R (Hatchback)</h3>
+                        <p>or equivalent</p>
+                    </div>
+                </div>
+                <div class="car-features-image">
+                    <div class="feature-item-image">
+                        <i class="fas fa-star"></i>
+                        <span>Top Rated Cabs & Chauffeurs</span>
+                    </div>
+                    <div class="feature-item-image">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Includes Toll, State Tax & GST</span>
+                    </div>
+                </div>
+                <div class="car-pricing-image">
+                    <p class="original-price">₹0</p>
+                    <p class="saved-amount">Save ₹0</p>
+                    <p class="current-price">₹0</p>
+                    <p class="distance-limit">up to 0 km</p>
+                    <a href="#" class="details-link">Details <i class="fas fa-chevron-down"></i></a>
+                </div>
+                <button class="btn-select">Select</button>
+            </div>
+
+            <div class="car-item-image" data-car-name="Toyota Etios">
+                <div class="car-details-image">
+                    <img src="Toyota Etios (Sedan).png" alt="Toyota Etios" class="car-thumb">
+                    <div class="car-info-text">
+                        <h3>Toyota Etios (Sedan)</h3>
+                        <p>or equivalent</p>
+                    </div>
+                </div>
+                <div class="car-features-image">
+                    <div class="feature-item-image">
+                        <i class="fas fa-star"></i>
+                        <span>Top Rated Cabs & Chauffeurs</span>
+                    </div>
+                    <div class="feature-item-image">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Includes Toll, State Tax & GST</span>
+                    </div>
+                </div>
+                <div class="car-pricing-image">
+                    <p class="original-price">₹0</p>
+                    <p class="saved-amount">Save ₹0</p>
+                    <p class="current-price">₹0</p>
+                    <p class="distance-limit">up to 0 km</p>
+                    <a href="#" class="details-link">Details <i class="fas fa-chevron-down"></i></a>
+                </div>
+                <button class="btn-select">Select</button>
+            </div>
+
+            <div class="car-item-image" data-car-name="Ertiga">
+                <div class="car-details-image">
+                    <img src="Maruti Ertiga.png" alt="Maruti Ertiga" class="car-thumb">
+                    <div class="car-info-text">
+                        <h3>Maruti Ertiga (7-seater)</h3>
+                        <p>or equivalent</p>
+                    </div>
+                </div>
+                <div class="car-features-image">
+                    <div class="feature-item-image">
+                        <i class="fas fa-star"></i>
+                        <span>Top Rated Cabs & Chauffeurs</span>
+                    </div>
+                    <div class="feature-item-image">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Includes Toll, State Tax & GST</span>
+                    </div>
+                </div>
+                <div class="car-pricing-image">
+                    <p class="original-price">₹0</p>
+                    <p class="saved-amount">Save ₹0</p>
+                    <p class="current-price">₹0</p>
+                    <p class="distance-limit">up to 0 km</p>
+                    <a href="#" class="details-link">Details <i class="fas fa-chevron-down"></i></a>
+                </div>
+                <button class="btn-select">Select</button>
+            </div>
+
+            <div class="car-item-image" data-car-name="Toyota Innova">
+                <div class="car-details-image">
+                    <img src="Toyota Innova.png" alt="Toyota Innova" class="car-thumb">
+                    <div class="car-info-text">
+                        <h3>Toyota Innova</h3>
+                        <p>or equivalent</p>
+                    </div>
+                </div>
+                <div class="car-features-image">
+                    <div class="feature-item-image">
+                        <i class="fas fa-star"></i>
+                        <span>Top Rated Cabs & Chauffeurs</span>
+                    </div>
+                    <div class="feature-item-image">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Includes Toll, State Tax & GST</span>
+                    </div>
+                </div>
+                <div class="car-pricing-image">
+                    <p class="original-price">₹0</p>
+                    <p class="saved-amount">Save ₹0</p>
+                    <p class="current-price">₹0</p>
+                    <p class="distance-limit">up to 0 km</p>
+                    <a href="#" class="details-link">Details <i class="fas fa-chevron-down"></i></a>
+                </div>
+                <button class="btn-select">Select</button>
+            </div>
+
+            <div class="car-item-image" data-car-name="Toyota Innova Crysta">
+                <div class="car-details-image">
+                    <img src="Toyota Innova Crysta.png" alt="Toyota Innova Crysta" class="car-thumb">
+                    <div class="car-info-text">
+                        <h3>Toyota Innova Crysta</h3>
+                        <p>or equivalent</p>
+                    </div>
+                </div>
+                <div class="car-features-image">
+                    <div class="feature-item-image">
+                        <i class="fas fa-star"></i>
+                        <span>Top Rated Cabs & Chauffeurs</span>
+                    </div>
+                    <div class="feature-item-image">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Includes Toll, State Tax & GST</span>
+                    </div>
+                </div>
+                <div class="car-pricing-image">
+                    <p class="original-price">₹0</p>
+                    <p class="saved-amount">Save ₹0</p>
+                    <p class="current-price">₹0</p>
+                    <p class="distance-limit">up to 0 km</p>
+                    <a href="#" class="details-link">Details <i class="fas fa-chevron-down"></i></a>
+                </div>
+                <button class="btn-select">Select</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>ABOUT NAVEENS</h3>
+                <p>Naveens is a leading provider of self-drive car rentals in Hyderabad and across India. We offer a
+                    wide range of vehicles for your travel needs.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>CONTACT INFO</h3>
+                <p><i class="fas fa-map-marker-alt"></i> LB Nagar, Hyderabad, Telangana.</p>
+                <p><i class="fas fa-phone-alt"></i> (+91) 7997739573 / 7207997002.</p>
+                <p><i class="fas fa-envelope"></i>
+                    naveenkorra03@gmail.com </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>USEFUL LINKS</h3>
+                <ul>
+                    <li>&raquo; Self-Drive Car Rental Hyderabad</li>
+                    <li>&raquo; Car Hire Hyderabad</li>
+                    <li>&raquo; Airport Self-Drive Cars</li>
+                    <li>&raquo; Outstation Self-Drive Rental</li>
+                    <li>&raquo; Online Car Booking India</li>
+                    <li>&raquo; Best Self-Drive Rates</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>OUR VEHICLES</h3>
+                <ul>
+                    <li>&raquo; Swift Dzire</li>
+                    <li>&raquo; Innova</li>
+                    <li>&raquo; Xylo</li>
+                    <li>&raquo; Toyota Etios</li>
+                    <li>&raquo; Crysta</li>
+                    <li>&raquo; Marazzo</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Copyright &copy; 2021 Naveens All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tripSummaryElement = document.getElementById('tripSummary');
+            const carItems = document.querySelectorAll('.car-item-image');
+
+            const oneWayDistances = {
+                // ==========================================================
+                // Telangana → Andhra Pradesh / Karnataka (and vice versa)
+                // ==========================================================
+                "Hyderabad→Vijayawada": 275,
+                "Vijayawada→Hyderabad": 275,
+                "Hyderabad→Visakhapatnam": 620,
+                "Visakhapatnam→Hyderabad": 620,
+                "Hyderabad→Tirupati": 560,
+                "Tirupati→Hyderabad": 560,
+                "Hyderabad→Rajahmundry": 440,
+                "Rajahmundry→Hyderabad": 440,
+                "Hyderabad→Kurnool": 220,
+                "Kurnool→Hyderabad": 220,
+                "Hyderabad→Anantapur": 360,
+                "Anantapur→Hyderabad": 360,
+                "Hyderabad→Guntur": 260,
+                "Guntur→Hyderabad": 260,
+                "Hyderabad→Nellore": 520,
+                "Nellore→Hyderabad": 520,
+                "Hyderabad→Kadapa": 390,
+                "Kadapa→Hyderabad": 390,
+                "Hyderabad→Nandyal": 280,
+                "Nandyal→Hyderabad": 280,
+                "Hyderabad→Chittoor": 550,
+                "Chittoor→Hyderabad": 550,
+                "Hyderabad→Ongole": 320,
+                "Ongole→Hyderabad": 320,
+
+                // ==========================================================
+                // Telangana Internal (and vice versa)
+                // ==========================================================
+                "Hyderabad→Warangal": 145,
+                "Warangal→Hyderabad": 145,
+                "Hyderabad→Khammam": 195,
+                "Khammam→Hyderabad": 195,
+                "Hyderabad→Karimnagar": 165,
+                "Karimnagar→Hyderabad": 165,
+                "Hyderabad→Nizamabad": 175,
+                "Nizamabad→Hyderabad": 175,
+                "Hyderabad→Adilabad": 310,
+                "Adilabad→Hyderabad": 310,
+                "Hyderabad→Bhadrachalam": 310,
+                "Bhadrachalam→Hyderabad": 310,
+                "Hyderabad→Mahbubnagar": 105,
+                "Mahbubnagar→Hyderabad": 105,
+                "Hyderabad→Ramagundam": 225,
+                "Ramagundam→Hyderabad": 225,
+                "Hyderabad→Medak": 100,
+                "Medak→Hyderabad": 100,
+                "Hyderabad→Siddipet": 105,
+                "Siddipet→Hyderabad": 105,
+                "Hyderabad→Jogulamba": 210,
+                "Jogulamba→Hyderabad": 210,
+                "Hyderabad→Mancherial": 260,
+                "Mancherial→Hyderabad": 260,
+                "Hyderabad→Vemulawada": 140,
+                "Vemulawada→Hyderabad": 140,
+
+                // ==========================================================
+                // Telangana → Karnataka (and vice versa)
+                // ==========================================================
+                "Hyderabad→Bengaluru": 570,
+                "Bengaluru→Hyderabad": 570,
+                "Hyderabad→Mysuru": 700,
+                "Mysuru→Hyderabad": 700,
+                "Hyderabad→Ballari": 380,
+                "Ballari→Hyderabad": 380,
+                "Hyderabad→Raichur": 210,
+                "Raichur→Hyderabad": 210,
+                "Hyderabad→Hubballi": 520,
+                "Hubballi→Hyderabad": 520,
+                "Hyderabad→Davanagere": 460,
+                "Davanagere→Hyderabad": 460,
+
+                // ==========================================================
+                // Telangana → Maharashtra (and vice versa)
+                // ==========================================================
+                "Hyderabad→Mumbai": 710,
+                "Mumbai→Hyderabad": 710,
+                "Hyderabad→Pune": 560,
+                "Pune→Hyderabad": 560,
+                "Hyderabad→Nagpur": 500,
+                "Nagpur→Hyderabad": 500,
+                "Hyderabad→Nanded": 280,
+                "Nanded→Hyderabad": 280,
+                "Hyderabad→Aurangabad": 510,
+                "Aurangabad→Hyderabad": 510,
+
+                // ==========================================================
+                // Andhra Pradesh internal (and vice versa)
+                // ==========================================================
+                "Vijayawada→Visakhapatnam": 350,
+                "Visakhapatnam→Vijayawada": 350,
+                "Tirupati→Vijayawada": 420,
+                "Vijayawada→Tirupati": 420,
+                "Rajahmundry→Tirupati": 460,
+                "Tirupati→Rajahmundry": 460,
+                "Nellore→Tirupati": 130,
+                "Tirupati→Nellore": 130,
+                "Kurnool→Kadapa": 210,
+                "Kadapa→Kurnool": 210,
+
+                // ==========================================================
+                // Karnataka internal (and vice versa)
+                // ==========================================================
+                "Bengaluru→Mysuru": 150,
+                "Mysuru→Bengaluru": 150,
+                "Bengaluru→Mangalore": 355,
+                "Mangalore→Bengaluru": 355,
+                "Bengaluru→Hubballi": 410,
+                "Hubballi→Bengaluru": 410,
+                "Mysuru→Mangalore": 255,
+                "Mangalore→Mysuru": 255,
+                "Bengaluru→Goa": 580,
+                "Goa→Bengaluru": 580,
+                "Bengaluru→Coorg": 250,
+                "Coorg→Bengaluru": 250,
+                "Bengaluru→Chikmagalur": 245,
+                "Chikmagalur→Bengaluru": 245,
+
+                // ==========================================================
+                // Cross-State (Andhra / Karnataka / TN) (and vice versa)
+                // ==========================================================
+                "Bengaluru→Tirupati": 250,
+                "Tirupati→Bengaluru": 250,
+                "Bengaluru→Chennai": 345,
+                "Chennai→Bengaluru": 345,
+                "Bengaluru→Anantapur": 210,
+                "Anantapur→Bengaluru": 210,
+                "Chennai→Tirupati": 135,
+                "Tirupati→Chennai": 135,
+                "Chennai→Vellore": 135,
+                "Vellore→Chennai": 135,
+                "Vijayawada→Chennai": 430,
+                "Chennai→Vijayawada": 430,
+                "Visakhapatnam→Chennai": 800,
+                "Chennai→Visakhapatnam": 800,
+
+                // ==========================================================
+                // Tamil Nadu (and vice versa)
+                // ==========================================================
+                "Chennai→Pondicherry": 155,
+                "Pondicherry→Chennai": 155,
+                "Chennai→Mahabalipuram": 60,
+                "Mahabalipuram→Chennai": 60,
+                "Chennai→Madurai": 460,
+                "Madurai→Chennai": 460,
+                "Chennai→Coimbatore": 500,
+                "Coimbatore→Chennai": 500,
+                "Chennai→Kodaikanal": 520,
+                "Kodaikanal→Chennai": 520,
+                "Coimbatore→Madurai": 205,
+                "Madurai→Coimbatore": 205,
+                "Coimbatore→Ooty": 85,
+                "Ooty→Coimbatore": 85,
+                "Coimbatore→Kodaikanal": 170,
+                "Kodaikanal→Coimbatore": 170,
+                "Madurai→Rameshwaram": 170,
+                "Rameshwaram→Madurai": 170,
+                "Madurai→Kanyakumari": 245,
+                "Kanyakumari→Madurai": 245,
+
+                // ==========================================================
+                // Kerala (and vice versa)
+                // ==========================================================
+                "Kochi→Munnar": 130,
+                "Munnar→Kochi": 130,
+                "Kochi→Alleppey": 55,
+                "Alleppey→Kochi": 55,
+                "Kochi→Thekkady": 160,
+                "Thekkady→Kochi": 160,
+                "Kochi→Trivandrum": 205,
+                "Trivandrum→Kochi": 205,
+                "Munnar→Alleppey": 175,
+                "Alleppey→Munnar": 175,
+
+                // ==========================================================
+                // Others from Hyderabad (and vice versa)
+                // ==========================================================
+                "Hyderabad→Chennai": 630,
+                "Chennai→Hyderabad": 630,
+                "Hyderabad→Goa": 660,
+                "Goa→Hyderabad": 660,
+                "Hyderabad→Kochi": 1100,
+                "Kochi→Hyderabad": 1100,
+                "Hyderabad→Trivandrum": 1270,
+                "Trivandrum→Hyderabad": 1270,
+                "Hyderabad→Coimbatore": 880,
+                "Coimbatore→Hyderabad": 880,
+                "Hyderabad→Ooty": 840,
+                "Ooty→Hyderabad": 840
+            };
+            const carList = [
+                { name: "Wagon R", multiplier: 1 },
+                { name: "Toyota Etios", multiplier: 1.02 },
+                { name: "Ertiga", multiplier: 1.2 },
+                { name: "Toyota Innova Crysta", multiplier: 1.8 },
+                { name: "Toyota Innova", multiplier: 2.0 }
+            ];
+
+            const fixedPackages = {
+                "Wagon R": { "4hrs/40km": 800, "8hrs/80km": 1500, "12hrs/120km": 2000, "One-way (50km)": 1200, "Round-trip (100km)": 2200 },
+                "Toyota Etios": { "4hrs/40km": 900, "8hrs/80km": 1700, "12hrs/120km": 2400, "One-way (50km)": 1400, "Round-trip (100km)": 2600 },
+                "Ertiga": { "4hrs/40km": 1200, "8hrs/80km": 2000, "12hrs/120km": 2800, "One-way (50km)": 1800, "Round-trip (100km)": 3200 },
+                "Toyota Innova Crysta": { "4hrs/40km": 1800, "8hrs/80km": 3000, "12hrs/120km": 4000, "One-way (50km)": 2500, "Round-trip (100km)": 4500 },
+                "Toyota Innova": { "4hrs/40km": 1500, "8hrs/80km": 2500, "12hrs/120km": 3500, "One-way (50km)": 2200, "Round-trip (100km)": 4000 }
+            };
+
+            const normalizePackageName = (packageName) => {
+                if (packageName && packageName.includes('_')) {
+                    return packageName.replace('_', 'hrs/').replace('_', 'km');
+                }
+                return packageName;
+            };
+
+            function calculateFare(tripType, distanceKm, selectedPackage, carName, multiplier) {
+                let price = 0;
+                if (tripType === 'Local' || tripType === 'Airport') {
+                    const fixedRates = fixedPackages[carName];
+                    if (fixedRates) {
+                        const normalizedPackage = normalizePackageName(selectedPackage);
+                        if (fixedRates[normalizedPackage]) {
+                            price = fixedRates[normalizedPackage];
+                        }
+                    }
+                } else {
+                    const pricePerKm = 18;
+                    const effectiveDistance = (tripType === 'Round-trip') ? distanceKm * 2 : distanceKm;
+                    price = Math.round(effectiveDistance * pricePerKm * multiplier);
+                }
+                return price;
+            }
+
+            let storedTripDetails = localStorage.getItem('currentTripDetails');
+
+            // --- TEMPORARY FIX START ---
+            // This block will be executed if localStorage is empty, populating it with
+            // the user's requested trip details. This allows the page to function
+            // even when loaded directly without a prior selection on index.html.
+            if (!storedTripDetails) {
+                const dummyTripDetails = {
+                    pickupLocation: "Hyderabad, Telangana",
+                    dropoffLocation: "Vijayawada, Andhra Pradesh",
+                    tripType: "One-way",
+                    pickupDate: "2025-08-06",
+                    pickupTime: "07:00",
+                    selectedKmOption: "One-way (50km)" // This is just a placeholder for the package, actual km is from oneWayDistances
+                };
+                localStorage.setItem('currentTripDetails', JSON.stringify(dummyTripDetails));
+                storedTripDetails = localStorage.getItem('currentTripDetails'); // Re-read the stored data
+            }
+            // --- TEMPORARY FIX END ---
+
+            if (storedTripDetails) {
+                const tripDetails = JSON.parse(storedTripDetails);
+                const { pickupLocation, dropoffLocation, tripType, pickupDate, pickupTime, selectedKmOption } = tripDetails;
+                const normalizedPackage = normalizePackageName(selectedKmOption);
+
+                const tripKey = `${pickupLocation.split(',')[0]}→${dropoffLocation.split(',')[0]}`;
+                const correctDistanceKm = oneWayDistances[tripKey] || 0;
+
+                let distanceForDisplay = normalizedPackage || `${correctDistanceKm} km`;
+                if (tripType === 'One-way' || tripType === 'Round-trip') {
+                    distanceForDisplay = `${correctDistanceKm} km`;
+                }
+
+                let summaryText = `Your trip from <b>${pickupLocation}</b>`;
+                if (dropoffLocation && dropoffLocation !== 'N/A') {
+                    summaryText += ` to <b>${dropoffLocation}</b>`;
+                }
+                summaryText += ` (${tripType}) - Package: <b>${normalizedPackage}</b> | Pick up: <b>${pickupDate}</b> at <b>${pickupTime}</b>.`;
+                tripSummaryElement.innerHTML = summaryText;
+
+                carItems.forEach(carItem => {
+                    const carName = carItem.getAttribute('data-car-name');
+                    const car = carList.find(c => c.name === carName);
+
+                    if (car) {
+                        const price = calculateFare(tripType, correctDistanceKm, selectedKmOption, car.name, car.multiplier);
+                        const original = price * 1.05;
+                        const saved = original - price;
+
+                        carItem.querySelector('.original-price').innerText = `₹${Math.round(original)}`;
+                        carItem.querySelector('.saved-amount').innerText = `Save ₹${Math.round(saved)}`;
+                        carItem.querySelector('.current-price').innerText = `₹${Math.round(price)}`;
+                        carItem.querySelector('.distance-limit').innerText = `up to ${distanceForDisplay}`;
+                    }
+                });
+            } else {
+                tripSummaryElement.innerHTML = "No trip found. Please go back to the <a href='index.html'>home page</a>.";
+                carItems.forEach(item => item.style.display = 'none');
+            }
+
+            carItems.forEach(carItem => {
+                const selectButton = carItem.querySelector('.btn-select');
+                selectButton.addEventListener('click', () => {
+                    const carName = carItem.querySelector('h3').innerText;
+                    const currentPrice = carItem.querySelector('.current-price').innerText;
+                    const priceOnly = currentPrice.replace(/[^\d]/g, '');
+
+                    const storedTripDetails = localStorage.getItem('currentTripDetails');
+                    const tripDetails = storedTripDetails ? JSON.parse(storedTripDetails) : {};
+
+                    const tripKey = `${tripDetails.pickupLocation.split(',')[0]}→${tripDetails.dropoffLocation.split(',')[0]}`;
+                    const correctDistanceKm = oneWayDistances[tripKey] || 0;
+
+                    const selectedCar = {
+                        carName: carName,
+                        carPrice: priceOnly,
+                        distanceKm: correctDistanceKm,
+                        tripType: tripDetails.tripType,
+                        selectedKmOption: tripDetails.selectedKmOption
+                    };
+
+                    localStorage.setItem('selectedCarDetails', JSON.stringify(selectedCar));
+                    window.location.href = 'booking-details.html';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

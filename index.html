@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naveens - Self-Drive Car Rental in Hyderabad | Best Rates & Services</title>
+  <meta name="description"
+    content="Book self-drive car rentals in Hyderabad at the best rates with Naveens. Explore our wide fleet for local, airport, and outstation self-drive car hire across India. 24/7 availability, excellent customer service, transparent pricing.">
+  <meta name="keywords"
+    content="Naveens, self-drive car rental Hyderabad, car hire Hyderabad, best rates self drive, airport self drive, outstation self drive, rent a car India, affordable car rental, 24/7 car rental, customer feedback, taxi booking Hyderabad, car rental services, Hyderabad car hire">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+
+
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="top-bar">
+    <span>Call (+91) 7997739573 / 7207997002</span>
+    <span class="right-email">naveens.travels@gmail.com</span>
+  </div>
+ 
+
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Naveens Logo - Self Drive Car Rental" />
+      <h2>NAVEENS</h2>
+    </div>
+   
+    <div class="contact-info">
+      <p><strong>(+91) 7997739573 / 7207997002</strong></p>
+      <p>naveens.travels@gmail.com</p>
+    </div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+      <li><a href="services.html">SERVICES</a></li>
+
+      <li><a href="contact.html">CONTACT US</a></li>
+    </ul>
+  </nav>
+  <section class="hero-slider-section" id="heroSliderSection">
+    <div class="slider-images" id="heroSlider">
+      <img src="slider1.png" alt="Luxury car driving on a scenic road at sunset" class="active">
+      <img src="slider2.png" alt="Modern car interior with steering wheel and dashboard" class="hidden">
+      <img src="slider3.png" alt="Sports car driving on a highway with blurred background" class="hidden">
+    </div>
+
+    <div class="hero-content-overlay animate-on-scroll fade-up" >
+      <div class="booking-form-wrapper"  >
+        <div class="booking-form-header" >
+          <h2>BOOK YOUR <span class="emoji">🚗</span> SELF-DRIVE CAR!</h2>
+          <p>Start your journey with Naveens. Quick & Easy Booking.</p>
+        </div>
+
+        <form class="booking-form compact-layout" id="bookingForm" >
+
+          <div class="input-group trip-type-selection full-width">
+            <input type="radio" id="oneWay" name="tripType" value="One Way" checked>
+            <label for="oneWay">ONE WAY</label>
+            <input type="radio" id="roundTrip" name="tripType" value="Round Trip">
+            <label for="roundTrip">ROUND TRIP</label>
+            <input type="radio" id="local" name="tripType" value="Local">
+            <label for="local">LOCAL</label>
+            <input type="radio" id="airport" name="tripType" value="Airport">
+            <label for="airport">AIRPORT</label>
+          </div>
+
+          <!-- FROM FIELD + Swap Icon -->
+          <div class="input-group" style="position: relative; width: 100%; max-width: 350px;">
+            <label for="pickupLocation" class="input-label">FROM</label>
+            <i class="fas fa-exchange-alt swap-icon" id="swapLocations"></i>
+            <input type="text" id="pickupLocation" name="pickupLocation" required autocomplete="off" />
+            <div id="pickupLocationSuggestions" class="autocomplete-suggestions"></div>
+          </div>
+
+          <!-- TO FIELD -->
+          <div class="input-group" id="dropoffLocationGroup">
+            <label for="dropoffLocation" class="input-label">TO</label>
+            <input type="text" id="dropoffLocation" name="dropoffLocation" autocomplete="off" />
+            <div id="dropoffLocationSuggestions" class="autocomplete-suggestions"></div>
+          </div>
+
+          <!-- PICK UP DATE -->
+          <div class="input-group">
+            <label for="pickupDate" class="input-label">PICK UP DATE</label>
+            <input type="date" id="pickupDate" name="pickupDate" required />
+          </div>
+
+          <!-- PICK UP TIME -->
+          <div class="input-group">
+            <label for="pickupTime" class="input-label">PICK UP TIME</label>
+            <input type="time" id="pickupTime" name="pickupTime" value="07:00" required />
+          </div>
+
+          <!-- PACKAGE Dropdown (localized/airport) -->
+          <div id="packageDropdownWrapper" class="input-group" style="display: none;">
+            <label for="tripPackage">SELECT PACKAGE</label>
+            <select id="tripPackage">
+              <option value="" disabled selected>Select a package</option>
+              <option value="4hrs/40km">4 hrs / 40 km</option>
+              <option value="8hrs/80km">8 hrs / 80 km</option>
+              <option value="12hrs/120km">12 hrs / 120 km</option>
+              <option value="One-way (50km)">Airport One-way (50km)</option>
+              <option value="Round-trip (100km)">Airport Round-trip (100km)</option>
+            </select>
+          </div>
+
+          <!-- RETURN DATE (Round-trip) -->
+          <div class="input-group hidden" id="returnDateGroup">
+            <label for="returnDate" class="input-label">RETURN DATE</label>
+            <input type="date" id="returnDate" name="returnDate" />
+          </div>
+
+          <!-- RETURN TIME (Round-trip) -->
+          <div class="input-group hidden" id="returnTimeGroup">
+            <label for="returnTime" class="input-label">RETURN TIME</label>
+            <input type="time" id="returnTime" name="returnTime" value="07:00" />
+          </div>
+
+          <!-- HIDDEN FIELDS -->
+          <input type="hidden" id="fullName" name="fullName" value="N/A" />
+          <input type="hidden" id="age" name="age" value="0" />
+          <input type="hidden" id="phoneNumber" name="phoneNumber" value="N/A" />
+          <input type="hidden" id="emailAddress" name="emailAddress" value="N/A" />
+
+          <!-- CTA BUTTON -->
+          <button type="submit" class="full-width">EXPLORE CABS</button>
+          <div id="formMessage" style="color: red; text-align: center; margin-top: 10px;"></div>
+        </form>
+
+      </div>
+  </section>
+
+
+  <section class="car-fleet-section animate-on-scroll fade-in">
+    <h2 class="section-title">Our Fleet & Rates</h2>
+    <p class="section-subtitle">Choose from our wide range of well-maintained cars at competitive prices.</p>
+    <div class="fleet-grid">
+      <div class="car-item card">
+        <img src="Toyota Innova.png" alt="White Toyota Innova for rental">
+        <h3>Toyota Innova</h3>
+        <p class="car-price">₹1000 / Day</p>
+        <p class="car-details">Seating: 7 + 1 | AC | Manual</p>
+        <button class="btn-primary" >Book Now</button>
+      </div>
+      <div class="car-item card">
+        <img src="Innova Crysta.png" alt="Silver Innova Crysta for rental">
+        <h3>Innova Crysta</h3>
+        <p class="car-price">₹2000 / Day</p>
+        <p class="car-details">Seating: 7 + 1 | AC | Automatic</p>
+        <button class="btn-primary">Book Now</button>
+      </div>
+      <div class="car-item card">
+        <img src="Wagon R (Hatchback).png" alt="Wagon R">
+        <h3>Wagon R</h3>
+        <p class="car-price">₹1500 / Day</p>
+        <p class="car-details">Seating: 7 + 1 | AC | Manual</p>
+        <button class="btn-primary">Book Now</button>
+      </div>
+      <div class="car-item card">
+        <img src="Toyota Etios.png" alt="Toyota Etios">
+        <h3>Toyota Etios</h3>
+        <p class="car-price">₹800 / Day</p>
+        <p class="car-details">Seating: 4 + 1 | AC | Manual</p>
+        <button class="btn-primary">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-section animate-on-scroll fade-up">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle">Providing you with the best self-drive experience.</p>
+    <div class="services-grid">
+      <div class="service-card card">
+        <i class="fas fa-clock service-icon"></i>
+        <h3>24/7 Availability</h3>
+        <p>Book your self-drive car anytime, day or night. We're always here for you.</p>
+      </div>
+      <div class="service-card card">
+        <i class="fas fa-map-marked-alt service-icon"></i>
+        <h3>Pan-India Coverage</h3>
+        <p>Rent a car for local city travel, airport transfers, or outstation trips across India.</p>
+      </div>
+      <div class="service-card card">
+        <i class="fas fa-handshake service-icon"></i>
+        <h3>Transparent Pricing</h3>
+        <p>No hidden charges. What you see is what you pay. Fuel and parking extra.</p>
+      </div>
+      <div class="service-card card">
+        <i class="fas fa-shield-alt service-icon"></i>
+        <h3>Well-Maintained Fleet</h3>
+        <p>Our cars are regularly serviced and thoroughly checked for your safety and comfort.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feedback-section animate-on-scroll fade-in">
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-subtitle">Hear from happy travelers who chose Naveens.</p>
+    <div class="feedback-slider" id="feedbackSlider">
+      <div class="feedback-item card active-feedback">
+        <p class="quote">"Naveens provided an excellent self-drive experience. The car was clean, and the booking
+          process was super smooth!"</p>
+        <p class="customer-name">- Rahul S.</p>
+      </div>
+      <div class="feedback-item card hidden-feedback">
+        <p class="quote">"Affordable rates and great service. My go-to for self-drive car rentals in Hyderabad now!"</p>
+        <p class="customer-name">- Priya M.</p>
+      </div>
+      <div class="feedback-item card hidden-feedback">
+        <p class="quote">"Had a fantastic outstation trip. The Innova from Naveens was comfortable and reliable. Highly
+          recommended!"</p>
+        <p class="customer-name">- Amit K.</p>
+      </div>
+    </div>
+    <div class="feedback-dots" id="feedbackDots">
+      <span class="dot active-dot" onclick="currentSlide(1)"></span>
+      <span class="dot" onclick="currentSlide(2)"></span>
+      <span class="dot" onclick="currentSlide(3)"></span>
+    </div>
+  </section>
+
+  <section class="contact-us-section animate-on-scroll fade-up">
+    <h2 class="section-title">Get In Touch With Naveens</h2>
+    <p class="section-subtitle">Have questions or special requests? Fill out the form below.</p>
+    <div class="contact-form-container card">
+      <form class="booking-form" id="contactForm">
+        <div class="input-group">
+          <input type="text" id="contactFullName" name="fullName" placeholder="Your Full Name" required />
+        </div>
+        <div class="input-group">
+          <input type="number" id="contactAge" name="age" placeholder="Your Age" min="18" max="99" required />
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="contactPickupLocation" name="pickupLocation" placeholder="Preferred Pickup Location"
+            required />
+          <div id="contactPickupLocationSuggestions" class="autocomplete-suggestions"></div>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="contactDropoffLocation" name="dropoffLocation"
+            placeholder="Preferred Drop-off Location (Optional)" />
+          <div id="contactDropoffLocationSuggestions" class="autocomplete-suggestions"></div>
+        </div>
+
+        <div class="input-group">
+          <input type="date" id="contactPickupDate" name="pickupDate" required />
+        </div>
+        <div class="input-group">
+          <input type="time" id="contactPickupTime" name="pickupTime" required />
+        </div>
+        <div class="input-group">
+          <input type="tel" id="contactPhoneNumber" name="phoneNumber" placeholder="Your Phone Number" required />
+        </div>
+        <div class="input-group">
+          <input type="email" id="contactEmailAddress" name="emailAddress" placeholder="Your Email Address" required />
+        </div>
+        <div class="input-group full-width">
+          <textarea id="message" name="message" placeholder="Your Message or Special Request" rows="4"></textarea>
+        </div>
+        <button type="submit">Send Message</button>
+      </form>
+      <div id="contactFormMessage" class="form-message"></div>
+    </div>
+  </section>
+
+  <div class="contact-buttons">
+    <a href="tel:+919100504669" class="contact-btn phone" title="Call Us">
+      <i class="fas fa-phone"></i>
+    </a>
+    <a href="https://wa.me/919391838397?text=Hello%20Naveens%2C%20I%20would%20like%20to%20inquire%20about%20self-drive%20car%20rental."
+      target="_blank" class="contact-btn whatsapp" title="WhatsApp Us">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <button class="contact-btn chat" title="Chat with Us" onclick="alert('Chat functionality coming soon!')">
+      <i class="fas fa-comment-alt"></i>
+    </button>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>ABOUT NAVEENS</h3>
+        <p>Naveens is a leading provider of self-drive car rentals in Hyderabad and across India. We offer a wide range
+          of vehicles for your travel needs.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+     
+            <div class="footer-section">
+                <h3>CONTACT INFO</h3>
+                <p><i class="fas fa-map-marker-alt"></i> LB Nagar, Hyderabad, Telangana.</p>
+                <p><i class="fas fa-phone-alt"></i> (+91) 7997739573 / 7207997002.</p>
+                <p><i class="fas fa-envelope"></i>
+                    naveenkorra03@gmail.com </p>
+            </div>
+
+      <div class="footer-section">
+        <h3>USEFUL LINKS</h3>
+        <ul>
+          <li>&raquo; Self-Drive Car Rental Hyderabad</li>
+          <li>&raquo; Car Hire Hyderabad</li>
+          <li>&raquo; Airport Self-Drive Cars</li>
+          <li>&raquo; Outstation Self-Drive Rental</li>
+          <li>&raquo; Online Car Booking India</li>
+          <li>&raquo; Best Self-Drive Rates</li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>OUR VEHICLES</h3>
+        <ul>
+          <li>&raquo; Swift Dzire</li>
+          <li>&raquo; Innova</li>
+          <li>&raquo; Xylo</li>
+          <li>&raquo; Toyota Etios</li>
+          <li>&raquo; Crysta</li>
+          <li>&raquo; Marazzo</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Copyright &copy; 2021 Naveens All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js">
+
+  </script>
+</body>
+
+</html>

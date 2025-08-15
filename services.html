@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Naveens Self-Drive Car Rental</title>
+    <meta name="description" content="Explore Naveens' wide range of self-drive cars available for rent in Hyderabad and across India. Find affordable prices for hatchbacks, sedans, SUVs, and more, with 24/7 availability.">
+    <meta name="keywords" content="car rental services, self-drive cars, car hire prices, hatchback rental, sedan rental, SUV rental, luxury car rental, affordable car hire, 24/7 car rental, Naveens cars, car details Hyderabad">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <style>
+        /* Root variables for consistent theming */
+       
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primary-accent);
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        .cta-button {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 10px auto;
+            padding: 15px 30px;
+            background-color: var(--color-secondary-accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #115aae; /* Slightly darker orange */
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        /* --- Services Hero Section --- */
+        .services-hero {
+            background-color: var(--color-bg-white);
+            padding: 40px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px var(--shadow-md);
+            text-align: center;
+        }
+
+        .services-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .services-hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--color-text-dark);
+        }
+
+        /* --- Car Categories Section --- */
+        .car-categories {
+            padding: 60px 0;
+            background-color: #f4f7f6; /* Matching body background */
+        }
+
+        .car-categories h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .car-card {
+            background-color: var(--color-bg-white);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px var(--shadow-sm);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px var(--shadow-md);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 200px; /* Fixed height for images */
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--color-bg-light);
+        }
+
+        .car-card h3 {
+            font-size: 1.6rem;
+            margin: 20px 15px 10px;
+            text-align: left;
+            color: var(--color-primary-accent);
+        }
+
+        .car-card .price-details {
+            padding: 0 15px;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .car-card .price-starts-from {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-secondary-accent);
+            margin: 0;
+        }
+
+        .car-card .per-km-price {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin: 0;
+        }
+
+        .car-card ul {
+            list-style: none;
+            padding: 0 15px;
+            margin: 15px 0 20px;
+            flex-grow: 1; /* Pushes button to bottom */
+        }
+
+        .car-card ul li {
+            font-size: 1rem;
+            color: var(--color-text-dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .car-card ul li i {
+            color: var(--color-secondary-accent);
+            margin-right: 10px;
+            font-size: 1.1em;
+        }
+
+        .car-card .book-now-btn {
+            display: block;
+            background-color: var(--color-primary-accent);
+            color: white;
+            text-align: center;
+            padding: 12px 15px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border-radius: 0 0 12px 12px; /* Rounded only at bottom */
+        }
+
+        .car-card .book-now-btn:hover {
+            background-color: #0056b3; /* Darker blue */
+        }
+
+        /* --- New: Why Book With Naveens? Section --- */
+        .why-book-naveens {
+            background-color: var(--color-bg-white);
+            padding: 60px 40px;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px var(--shadow-md);
+            text-align: center;
+        }
+
+        .why-book-naveens h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--color-primary-accent);
+        }
+
+        .why-book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .why-book-item {
+            background-color: var(--color-bg-light);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px var(--shadow-sm);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .why-book-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px var(--shadow-md);
+        }
+
+        .why-book-item i {
+            font-size: 3rem;
+            color: var(--color-primary-accent);
+            margin-bottom: 15px;
+        }
+
+        .why-book-item h3 {
+            font-size: 1.4rem;
+            color: var(--color-text-dark);
+            margin-bottom: 10px;
+        }
+
+        .why-book-item p {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+
+        /* --- Key Features Section (similar to Why Choose Us) --- */
+        .key-features {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .key-features h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background-color: var(--color-bg-white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px var(--shadow-sm);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow-md);
+        }
+
+        .feature-card i {
+            font-size: 3.5rem;
+            color: var(--color-secondary-accent);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.35rem;
+            color: var(--color-text-dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* --- Responsive Design for main content sections --- */
+        @media (max-width: 1024px) {
+            .services-hero h1 {
+                font-size: 2.5rem;
+            }
+            .car-card h3 {
+                font-size: 1.4rem;
+            }
+            .car-card .price-starts-from {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .services-hero, .why-book-naveens { /* Added why-book-naveens */
+                padding: 30px 20px;
+            }
+            .services-hero h1, .why-book-naveens h2, .car-categories h2, .key-features h2 { /* Added why-book-naveens h2 */
+                font-size: 2rem;
+                margin-bottom: 25px;
+            }
+            .services-hero p, .why-book-naveens p { /* Added why-book-naveens p */
+                font-size: 1rem;
+            }
+            .category-grid, .features-grid, .why-book-grid { /* Added why-book-grid */
+                grid-template-columns: 1fr; /* Stack columns on smaller screens */
+                gap: 20px;
+            }
+            .car-card h3 {
+                font-size: 1.3rem;
+            }
+            .car-card .price-starts-from {
+                font-size: 1rem;
+            }
+            .car-card ul li {
+                font-size: 0.95rem;
+            }
+            .feature-card i, .why-book-item i { /* Combined for icons */
+                font-size: 3rem;
+            }
+            .feature-card h3, .why-book-item h3 { /* Combined for headings */
+                font-size: 1.2rem;
+            }
+            .why-book-item p {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-hero h1, .why-book-naveens h2, .car-categories h2, .key-features h2 {
+                font-size: 1.8rem;
+            }
+            .services-hero p, .why-book-naveens p {
+                font-size: 0.9rem;
+            }
+            .car-card {
+                padding-bottom: 0; /* Adjust padding for smaller cards */
+            }
+            .car-card img {
+                height: 180px;
+            }
+            .car-card h3 {
+                font-size: 1.2rem;
+                margin: 15px 10px 8px;
+            }
+            .car-card .price-starts-from {
+                font-size: 1.05rem;
+            }
+            .car-card ul li {
+                font-size: 0.9rem;
+            }
+            .book-now-btn {
+                padding: 10px;
+                font-size: 0.95rem;
+            }
+            .feature-card i, .why-book-item i {
+                font-size: 2.5rem;
+            }
+            .feature-card h3, .why-book-item h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <span>Call  (+91) 7997739573 / 7207997002</span>
+        <span class="right-email">naveens.travels@gmail.com</span>
+    </div>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Naveens Logo - Self Drive Car Rental" />
+            <h2>NAVEENS</h2>
+        </div>
+        <div class="contact-info">
+            <p><strong> (+91) 7997739573 / 7207997002</strong></p>
+            <p>naveens.travels@gmail.com</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            
+            <li><a href="contact.html">CONTACT US</a></li>
+        </ul>
+    </nav>
+    <main class="container">
+        <section class="services-hero">
+            <h1>Our Fleet & Services</h1>
+            <p>Discover the perfect car for your journey. Naveens offers a wide range of well-maintained self-drive vehicles, from compact cars for city commutes to spacious SUVs for family adventures. Explore our flexible rental options and competitive pricing.</p>
+        </section>
+
+        <section class="car-categories">
+            <h2>Choose Your Ride</h2>
+            <div class="category-grid">
+
+                <div class="car-card">
+                    <img src="Innova Crysta.png" alt="Hatchback Car">
+                    <h3>Innova Crysta</h3>
+                    <div class="price-details">
+                        <p class="price-starts-from">Starts from: ₹3500/day</p>
+                        <p class="per-km-price">@ ₹17/km</p>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-users"></i> Seating: 7+1	</li>
+                        <li><i class="fas fa-gas-pump"></i> Fuel: Diesel</li>
+                        <li><i class="fas fa-snowflake"></i> AC: Yes</li>
+                        <li><i class="fas fa-suitcase-rolling"></i> Luggage: 2 Small</li>
+                    </ul>
+                    <a href="contact.html" class="book-now-btn">Book Now</a>
+                </div>
+
+                <div class="car-card">
+                    <img src="sedan.png" alt="Sedan Car">
+                    <h3>Sedan (Comfort)</h3>
+                    <div class="price-details">
+                        <p class="price-starts-from">Starts from: ₹1500/day</p>
+                        <p class="per-km-price">@ ₹12/km</p>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-users"></i> Seating: 5</li>
+                        <li><i class="fas fa-gas-pump"></i> Fuel: Petrol/Diesel</li>
+                        <li><i class="fas fa-snowflake"></i> AC: Yes</li>
+                        <li><i class="fas fa-suitcase"></i> Luggage: 2 Medium</li>
+                    </ul>
+                    <a href="contact.html" class="book-now-btn">Book Now</a>
+                </div>
+
+                <div class="car-card">
+                    <img src="suv.png" alt="Compact SUV Car">
+                    <h3>Compact SUV</h3>
+                    <div class="price-details">
+                        <p class="price-starts-from">Starts from: ₹2200/day</p>
+                        <p class="per-km-price">@ ₹14/km</p>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-users"></i> Seating: 5</li>
+                        <li><i class="fas fa-gas-pump"></i> Fuel: Petrol/Diesel</li>
+                        <li><i class="fas fa-snowflake"></i> AC: Yes</li>
+                        <li><i class="fas fa-suitcase-rolling"></i> Luggage: 3 Medium</li>
+                    </ul>
+                    <a href="contact.html" class="book-now-btn">Book Now</a>
+                </div>
+
+                <div class="car-card">
+                    <img src="Toyota Etios (Sedan).png" alt="SUV Car">
+                    <h3>Toyota Etios (Sedan)</h3>
+                    <div class="price-details">
+                        <p class="price-starts-from">Starts from: ₹1800/day</p>
+                        <p class="per-km-price">@ ₹13/km</p>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-users"></i> Seating: 4 + 1</li>
+                        <li><i class="fas fa-gas-pump"></i> Fuel: Diesel</li>
+                        <li><i class="fas fa-snowflake"></i> AC: Yes</li>
+                        <li><i class="fas fa-suitcase"></i> Luggage: 4 Large</li>
+                    </ul>
+                    <a href="contact.html" class="book-now-btn">Book Now</a>
+                </div>
+
+                <div class="car-card">
+                    <img src="Maruti Ertiga.png" alt="Luxury Sedan Car">
+                    <h3>Maruti Ertiga</h3>
+                    <div class="price-details">
+                        <p class="price-starts-from">Starts from: ₹4000/day</p>
+                        <p class="per-km-price">@ ₹20/km</p>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-users"></i> Seating: 4</li>
+                        <li><i class="fas fa-gas-pump"></i> Fuel: Petrol</li>
+                        <li><i class="fas fa-snowflake"></i> AC: Yes</li>
+                        <li><i class="fas fa-suitcase"></i> Luggage: 2 Large</li>
+                    </ul>
+                    <a href="contact.html" class="book-now-btn">Book Now</a>
+                </div>
+
+                <div class="car-card">
+                    <img src="Honda City (Premium Sedan).png" alt="Premium SUV Car">
+                    <h3>Honda City (Premium Sedan)</h3>
+                    <div class="price-details">
+                        <p class="price-starts-from">Starts from: ₹3200/day</p>
+                        <p class="per-km-price">@ ₹18/km</p>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-users"></i> Seating: 4</li>
+                        <li><i class="fas fa-gas-pump"></i> Fuel: Petrol</li>
+                        <li><i class="fas fa-snowflake"></i> AC: Yes</li>
+                        <li><i class="fas fa-suitcase"></i> Luggage: 4 Large</li>
+                    </ul>
+                    <a href="contact.html" class="book-now-btn">Book Now</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="why-book-naveens">
+            <h2>Why Book With Naveens?</h2>
+            <div class="why-book-grid">
+                <div class="why-book-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Flexible Bookings</h3>
+                    <p>Modify or cancel your booking with ease, giving you peace of mind.</p>
+                </div>
+                <div class="why-book-item">
+                    <i class="fas fa-location-dot"></i>
+                    <h3>Convenient Pick-up/Drop-off</h3>
+                    <p>Choose locations that work best for you, including airport options in Hyderabad.</p>
+                </div>
+                <div class="why-book-item">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Roadside Assistance</h3>
+                    <p>Our support team is always ready to help, anytime, anywhere in Hyderabad.</p>
+                </div>
+                <div class="why-book-item">
+                    <i class="fas fa-car-side"></i>
+                    <h3>Well-Maintained Fleet</h3>
+                    <p>Every vehicle is thoroughly inspected and sanitized before your trip.</p>
+                </div>
+            </div>
+            <a href="contact.html" class="cta-button">Ready to Book Your Car?</a>
+        </section>
+
+        <section class="key-features">
+            <h2>Why Choose Naveens?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Safety & Reliability</h3>
+                    <p>Our cars are regularly serviced and undergo thorough safety checks.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-coins"></i>
+                    <h3>Transparent Pricing</h3>
+                    <p>No hidden costs, clear terms, and competitive rates guaranteed.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Easy Booking</h3>
+                    <p>Seamless online booking process from selection to confirmation.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Flexible Options</h3>
+                    <p>Local, outstation, airport transfers – rent by the hour, day, or week.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>ABOUT NAVEENS</h3>
+        <p>Naveens is a leading provider of self-drive car rentals in Hyderabad and across India. We offer a wide range of vehicles for your travel needs.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+            <div class="footer-section">
+                <h3>CONTACT INFO</h3>
+                <p><i class="fas fa-map-marker-alt"></i> LB Nagar, Hyderabad, Telangana.</p>
+                <p><i class="fas fa-phone-alt"></i> (+91) 7997739573 / 7207997002.</p>
+                <p><i class="fas fa-envelope"></i>
+                    naveenkorra03@gmail.com </p>
+            </div>
+
+      <div class="footer-section">
+        <h3>USEFUL LINKS</h3>
+        <ul>
+          <li>&raquo; Self-Drive Car Rental Hyderabad</li>
+          <li>&raquo; Car Hire Hyderabad</li>
+          <li>&raquo; Airport Self-Drive Cars</li>
+          <li>&raquo; Outstation Self-Drive Rental</li>
+          <li>&raquo; Online Car Booking India</li>
+          <li>&raquo; Best Self-Drive Rates</li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>OUR VEHICLES</h3>
+        <ul>
+          <li>&raquo; Swift Dzire</li>
+          <li>&raquo; Innova</li>
+          <li>&raquo; Xylo</li>
+          <li>&raquo; Toyota Etios</li>
+          <li>&raquo; Crysta</li>
+          <li>&raquo; Marazzo</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Copyright &copy; 2021 Naveens All Rights Reserved.</p>
+    </div>
+    </footer>
+    <script>
+        // services.js content placed directly here
+        // document.addEventListener('DOMContentLoaded', () => {
+        //     console.log('Services page loaded!');
+
+        //     const bookNowButtons = document.querySelectorAll('.book-now-btn');
+        //     bookNowButtons.forEach(button => {
+        //         button.addEventListener('click', (event) => {
+        //             event.preventDefault(); // Prevent default link behavior
+        //             const carName = button.closest('.car-card').querySelector('h3').textContent;
+        //             alert(`You clicked to book the "${carName}". Redirecting to booking...`);
+        //             // In a real application, you would navigate to a booking page:
+        //             // window.location.href = 'booking.html?car=' + encodeURIComponent(carName);
+        //         });
+        //     });
+        // });
+    </script>
+</body>
+</html>

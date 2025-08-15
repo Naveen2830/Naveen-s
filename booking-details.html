@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - Naveens Cabs</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="explore.css">
+    <link rel="stylesheet" href="booking-details.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <span>Call (+91) 7997739573 / 7207997002</span>
+        <span class="right-email">naveens.travels@gmail.com</span>
+    </div>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Naveens Logo - Self Drive Car Rental" />
+            <h2>NAVEENS</h2>
+        </div>
+        <div class="contact-info">
+            <p><strong>(+91) 7997739573 / 7207997002</strong></p>
+            <p>naveens.travels@gmail.com</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+
+            <li><a href="contact.html">CONTACT US</a></li>
+        </ul>
+    </nav>
+    <main class="booking-main">
+        <div class="container booking-container">
+            <div class="booking-content-wrapper">
+                <section class="contact-pickup-details">
+                    <h2>CONTACT & PICKUP DETAILS</h2>
+                    <form id="contactPickupForm">
+                        <div class="form-group">
+                            <label for="fullName">NAME</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Enter your name here"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emailAddress">EMAIL</label>
+                            <input type="email" id="emailAddress" name="emailAddress"
+                                placeholder="Enter your email here" required>
+                            <a href="#" class="alternate-email">+ Alternate email</a>
+                        </div>
+                        <div class="form-group mobile-input-group">
+                            <label for="phoneNumber">MOBILE</label>
+                            <div class="mobile-fields">
+                                <select id="countryCode" name="countryCode">
+                                    <option value="+91">India (+91)</option>
+                                </select>
+                                <input type="tel" id="phoneNumber" name="phoneNumber"
+                                    placeholder="Enter your phone number here" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="pickupLocationContact">PICKUP</label>
+                            <input type="text" id="pickupLocationContact" name="pickupLocationContact"
+                                placeholder="Enter your pickup/nearby location" required>
+                            <a href="#" class="airport-pickup-link">Airport pickup?</a>
+                            <div id="pickupLocationSuggestionsContact" class="autocomplete-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dropoffLocationContact">DROP</label>
+                            <input type="text" id="dropoffLocationContact" name="dropoffLocationContact"
+                                placeholder="Enter your drop/nearby location" required>
+                            <div id="dropoffLocationSuggestionsContact" class="autocomplete-suggestions"></div>
+                        </div>
+                        <button type="submit" class="btn-proceed">PROCEED</button>
+                    </form>
+                </section>
+
+                <aside class="your-booking-details">
+                    <h3>YOUR BOOKING DETAILS</h3>
+                    <div class="detail-row">
+                        <span id="bookingItinerary">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Pickup Date :</span>
+                        <span id="bookingPickupDate">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Car Type :</span>
+                        <span id="bookingCarType">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>KMs Included :</span>
+                        <span id="bookingKmsIncluded">Loading...</span>
+                    </div>
+                    <div class="detail-row total-fare">
+                        <span>Total Fare :</span>
+                        <span id="bookingTotalFare">Loading...</span>
+                    </div>
+
+                    <div class="tabs-container">
+                        <div class="tabs">
+                            <button class="tab-button active" data-tab="inclusions">Inclusions</button>
+                            <button class="tab-button" data-tab="exclusions">Exclusions</button>
+                            <button class="tab-button" data-tab="t&c">T&C</button>
+                        </div>
+                        <div class="tab-content">
+                            <div id="inclusions" class="tab-pane active">
+                                <ul>
+                                    <li><i class="fas fa-check-circle"></i> Base Fare and Fuel Charges</li>
+                                    <li><i class="fas fa-check-circle"></i> Driver Allowance <span
+                                            class="red-asterisk">*</span></li>
+                                    <li><i class="fas fa-check-circle"></i> State Tax & Toll</li>
+                                    <li><i class="fas fa-check-circle"></i> GST (5%)</li>
+                                </ul>
+                            </div>
+                            <div id="exclusions" class="tab-pane">
+                                <p>Exclusions details here (e.g., parking charges, inter-state permit charges if
+                                    applicable, extra km charges).</p>
+                            </div>
+                            <div id="t&c" class="tab-pane">
+                                <p>Terms and Conditions details here (e.g., cancellation policy, waiting charges,
+                                    luggage policy).</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>ABOUT NAVEENS</h3>
+                <p>Naveens is a leading provider of self-drive car rentals in Hyderabad and across India. We offer a
+                    wide range of vehicles for your travel needs.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+             <div class="footer-section">
+                <h3>CONTACT INFO</h3>
+                <p><i class="fas fa-map-marker-alt"></i> LB Nagar, Hyderabad, Telangana.</p>
+                <p><i class="fas fa-phone-alt"></i> (+91) 7997739573 / 7207997002.</p>
+                <p><i class="fas fa-envelope"></i>
+                    naveenkorra03@gmail.com </p>
+            </div>
+            <div class="footer-section">
+                <h3>USEFUL LINKS</h3>
+                <ul>
+                    <li>&raquo; Self-Drive Car Rental Hyderabad</li>
+                    <li>&raquo; Car Hire Hyderabad</li>
+                    <li>&raquo; Airport Self-Drive Cars</li>
+                    <li>&raquo; Outstation Self-Drive Rental</li>
+                    <li>&raquo; Online Car Booking India</li>
+                    <li>&raquo; Best Self-Drive Rates</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>OUR VEHICLES</h3>
+                <ul>
+                    <li>&raquo; Swift Dzire</li>
+                    <li>&raquo; Innova</li>
+                    <li>&raquo; Xylo</li>
+                    <li>&raquo; Toyota Etios</li>
+                    <li>&raquo; Crysta</li>
+                    <li>&raquo; Marazzo</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright &copy; 2021 Naveens All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="confirmation-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h4>Booking Details</h4>
+            <textarea id="booking-message-text" rows="10" readonly></textarea>
+            <p>Please click 'Copy Message', then 'Open WhatsApp', and paste the message into the chat.</p>
+            <button id="copy-button" class="btn-copy">Copy Message</button>
+            <a id="whatsapp-link" href="#" target="_blank" class="btn-whatsapp">Open WhatsApp</a>
+        </div>
+    </div>
+
+    <script src="booking-details.js"></script>
+    <script src="script.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init({
+                publicKey: "gp8RSGZV2b37iMCtA",
+            });
+        })();
+    </script>
+</body>
+
+</html>
